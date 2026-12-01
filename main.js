@@ -1,9 +1,14 @@
 import express from "express";
 import { Env }  from "./src/config/env.config.js";
 import connectDb from "./src/config/database.config.js";
+import userRouter from "./src/routes/user.routes.js";
 
 const app = express();
 const port =Env.port
+
+app.use(express.json())
+app.use("/user",userRouter);
+
 app.get("/",(req,res)=>{
 
     res.send("Hello world");
