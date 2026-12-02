@@ -60,7 +60,7 @@ export async function loginUser(req, res){
     }
 
     //check if user exists
-    const user = await UserModel.findOne({email: email});
+    const user = await userModel.findOne({email: email});
     if(!user){
         return res.status(404).json({message: "User not found please register first"});
     }
