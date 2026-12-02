@@ -3,15 +3,15 @@ import mongoose from "mongoose";
 const postSchema = new mongoose.Schema({
     caption:{
         type:String,
-        require:true
+        required:true
     },
     image:{
         type:String,
-        require:true
+        required:true
     },
     userId:{
         type:mongoose.Schema.Types.ObjectId,
-        require:true,
+        required:true,
         ref:"user"
     },
     likes:[{

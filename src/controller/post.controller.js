@@ -2,7 +2,7 @@ import postModel from "../models/post.model.js";
 
 export async function createPost(req,res){
 
-    const {caption, image, user} = req.body;
+    const {caption, image} = req.body;
 
     if(!caption || !image){
         return res.status(401).json({"message":"image and caption are compulsary"})
@@ -11,7 +11,7 @@ export async function createPost(req,res){
     const post = await postModel.create({
         "caption":caption,
         "image":image,
-        "userId":user._id
+        "userId":req.user._id
     })
 
     if(!post){
@@ -22,7 +22,7 @@ export async function createPost(req,res){
 }
 
 export async function getMyPost(req,res){
-    const myPosts = await postModel.find({userId:req.user._id}).populate("userId");
+    const myPosts = await postModel.find({userId:req.user._id}).populate("userId","username");
     if(!myPosts){
         return res.status(200).json({"message":"You haven't created any post!"})
     }

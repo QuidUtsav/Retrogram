@@ -8,15 +8,15 @@ const app = express();
 const port =Env.port
 
 app.use(express.json())
-
+app.get("/",(req,res)=>{
+    res.send("Hello world");
+})
+app.use(express.static("public"));
+app.use("/postImage", express.static("src/postImage"));
 
 app.use("/user",userRouter);
 app.use("/post",postRouter);
 
-app.get("/",(req,res)=>{
-    res.send("Hello world");
-    
-})
 
 app.listen(port,()=>{
     console.log(process.env.PORT);

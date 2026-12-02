@@ -4,7 +4,7 @@ import { authorize } from "../middleware/auth.middleware.js";
 
 const postRouter = Router()
 
-postRouter.get("myPost", getMyPost);
+postRouter.get("/myPost", authorize,getMyPost);
 
 postRouter.get("/feed", getAllPosts);
 
