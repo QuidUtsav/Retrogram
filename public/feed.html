@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retrogram</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1 class="wordmark">Retrogram</h1>
+      <nav>
+        <a href="/feed.html">Home</a>
+        <a href="/profile.html">Profile</a>
+        <button type="button" class="link-button" id="logout">Log out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="feed">
+    <form class="new-post" id="new-post-form">
+      <input type="text" id="post-image" placeholder="Image path, e.g. /postImage/image1.jpg" required>
+      <input type="text" id="post-caption" placeholder="Write a caption..." required>
+      <button type="submit" class="btn">Share</button>
+      <p class="form-message" id="post-message" role="alert"></p>
+    </form>
+
+    <div id="feed"></div>
+  </main>
+
+  <!-- JS clones this once per post and fills in the data-* hooks -->
+  <template id="post-template">
+    <article class="post" data-post>
+      <div class="post-header">
+        <div class="avatar" data-avatar></div>
+        <span class="post-user" data-username></span>
+      </div>
+      <img class="post-image" data-image alt="">
+      <div class="post-actions">
+        <button type="button" class="like-button" data-like aria-label="Like">&#9825;</button>
+      </div>
+      <div class="post-likes" data-likes></div>
+      <div class="post-caption"><strong data-caption-user></strong><span data-caption></span></div>
+      <div class="post-time" data-time></div>
+    </article>
+  </template>
+
+  <script src="/feed.js"></script>
+</body>
+</html>

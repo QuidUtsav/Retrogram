@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile - Retrogram</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1 class="wordmark">Retrogram</h1>
+      <nav>
+        <a href="/feed.html">Home</a>
+        <a href="/profile.html">Profile</a>
+        <button type="button" class="link-button" id="logout">Log out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="profile">
+    <section class="profile-header">
+      <div class="avatar" id="profile-avatar"></div>
+      <div>
+        <h2 class="profile-name" id="profile-username"></h2>
+        <div class="profile-count"><strong id="profile-post-count">0</strong> posts</div>
+      </div>
+    </section>
+
+    <section class="grid" id="posts-grid"></section>
+  </main>
+
+  <script src="/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --border: #dbdbdb;
+  --text: #262626;
+  --muted: #8e8e8e;
+  --blue: #0095f6;
+  --blue-dark: #00376b;
+  --like: #ed4956;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --surface: #000000;
+    --border: #363636;
+    --text: #f5f5f5;
+    --muted: #a8a8a8;
+    --blue-dark: #e0f1ff;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+a { color: var(--blue-dark); text-decoration: none; font-weight: 600; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+.wordmark {
+  font-family: "Segoe Script", "Brush Script MT", cursive;
+  font-size: 28px;
+  font-weight: 400;
+  margin: 0;
+}
+
+/* top bar */
+.topbar { background: var(--surface); border-bottom: 1px solid var(--border); }
+.topbar-inner {
+  max-width: 935px;
+  margin: 0 auto;
+  height: 54px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.topbar nav { display: flex; gap: 20px; align-items: center; }
+.link-button { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--blue-dark); cursor: pointer; }
+
+/* login / register */
+.auth-page { display: flex; flex-direction: column; align-items: center; padding: 48px 12px; gap: 10px; }
+.auth-card {
+  width: 100%;
+  max-width: 350px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 30px 40px;
+  text-align: center;
+}
+.auth-card .wordmark { font-size: 40px; margin-bottom: 24px; }
+.auth-card form { display: flex; flex-direction: column; gap: 6px; }
+.auth-card .small { margin-top: 0; }
+
+input[type="text"], input[type="email"], input[type="password"] {
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 9px 8px;
+  font-size: 12px;
+}
+
+.btn {
+  background: var(--blue);
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 7px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:disabled { opacity: 0.5; cursor: default; }
+.form-message { min-height: 18px; margin: 8px 0 0; color: var(--like); font-size: 14px; }
+
+/* feed */
+.feed { max-width: 470px; margin: 24px auto; padding: 0 12px; display: flex; flex-direction: column; gap: 16px; }
+
+.new-post, .post {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+}
+.new-post { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+
+.post-header { display: flex; align-items: center; gap: 10px; padding: 12px 14px; }
+.avatar {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--border);
+  color: var(--text);
+  display: grid; place-items: center;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.post-user { font-weight: 600; }
+.post-image { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: var(--bg); }
+.post-actions { padding: 8px 14px 0; }
+.like-button { background: none; border: 0; padding: 0; font-size: 26px; line-height: 1; color: var(--text); cursor: pointer; }
+.like-button.liked { color: var(--like); }
+.post-likes { padding: 6px 14px 0; font-weight: 600; }
+.post-caption { padding: 4px 14px 0; }
+.post-caption strong { margin-right: 4px; }
+.post-time { padding: 6px 14px 14px; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.2px; }
+
+.empty { text-align: center; color: var(--muted); padding: 40px 0; }
+
+/* profile */
+.profile { max-width: 935px; margin: 0 auto; padding: 30px 20px; }
+.profile-header { display: flex; align-items: center; gap: 30px; padding-bottom: 30px; border-bottom: 1px solid var(--border); }
+.profile-header .avatar { width: 90px; height: 90px; font-size: 36px; }
+.profile-name { font-size: 28px; font-weight: 300; margin: 0 0 12px; line-height: 32px; }
+.profile-count strong { font-weight: 600; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 24px; }
+.grid-item { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: var(--border); display: block; }
+
+@media (max-width: 480px) {
+  .auth-card { border: 0; background: transparent; padding: 20px; }
+  .profile-header { gap: 16px; }
+  .profile-header .avatar { width: 64px; height: 64px; font-size: 26px; }
+}
